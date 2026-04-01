@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Toko Listrik Online</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Tombol keranjang */
+.cart-btn {
+    position: fixed;
+    right: 10px;
+    top: 10px;
+    z-index: 1000;
+    padding: 10px;
+    background: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Produk */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Tombol */
+button {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Keranjang slide */
+.cart {
+    position: fixed;
+    right: -260px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: white;
+    border-left: 2px solid #ccc;
+    padding: 15px;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+.cart.active {
+    right: 0;
+}
+
+.checkout {
+    background: #e67e22;
+    width: 100%;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Toko Peralatan Listrik</h2>
+</header>
+
+<!-- Tombol buka keranjang -->
+<button class="cart-btn" onclick="toggleCart()">🛒 Keranjang</button>
+
+<div class="container">
+
+<div class="card">
+    <h3>Lampu LED</h3>
+    <p>Rp 25.000</p>
+    <button onclick="tambah('Lampu LED',25000)">Tambah</button>
+</div>
+
+<div class="card">
+    <h3>Stop Kontak</h3>
+    <p>Rp 15.000</p>
+    <button onclick="tambah('Stop Kontak',15000)">Tambah</button>
+</div>
+
+<div class="card">
+    <h3>Kabel Listrik</h3>
+    <p>Rp 50.000</p>
+    <button onclick="tambah('Kabel Listrik',50000)">Tambah</button>
+</div>
+
+<div class="card">
+    <h3>MCB</h3>
+    <p>Rp 75.000</p>
+    <button onclick="tambah('MCB',75000)">Tambah</button>
+</div>
+
+</div>
+
+<!-- Keranjang -->
+<div class="cart">
+    <button onclick="toggleCart()" style="float:right;">❌</button>
+    <h3>Keranjang</h3>
+    <ul id="list"></ul>
+    <p><b>Total: Rp <span id="total">0</span></b></p>
+    <button class="checkout" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+let keranjang = [];
+let total = 0;
+
+// Toggle slide
+function toggleCart() {
+    document.querySelector(".cart").classList.toggle("active");
+}
+
+// Tambah barang
+function tambah(nama, harga) {
+    keranjang.push({nama, harga});
+    total += harga;
+    tampil();
+    toggleCart(); // otomatis buka
+}
+
+// Tampilkan keranjang
+function tampil() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    keranjang.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.nama + " - Rp " + item.harga;
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+// Checkout ke WA
+function checkout() {
+    if (keranjang.length === 0) {
+        alert("Keranjang kosong!");
+        return;
+    }
+
+    let pesan = "Saya ingin memesan:%0A";
+
+    keranjang.forEach(item => {
+        pesan += "- " + item.nama + " (Rp " + item.harga + ")%0A";
+    });
+
+    pesan += "%0ATotal: Rp " + total;
+
+    let url = "https://wa.me/6285857452249?text=" + pesan;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
